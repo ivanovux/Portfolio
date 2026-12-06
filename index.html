@@ -9,12 +9,16 @@
 <script>
 (function(){
   const pages = new Set(["case-workhere", "case-a101", "case-alfaup", "case-tbank", "case-yandex", "case-otkritie"]);
-  const h = location.hash;
-  if (!h.startsWith('#/')) return;
-  const [route, anchor] = h.slice(2).split('/');
-  const section = anchor && /^[a-zA-Z0-9_-]+$/.test(anchor) ? '#' + anchor : '';
-  if (pages.has(route)) location.replace(route + '.html' + location.search + section);
-  else if (route === 'home' && section) location.replace(section);
+  function resolveLegacyLink() {
+    const h = location.hash;
+    if (!h.startsWith('#/')) return;
+    const [route, anchor] = h.slice(2).split('/');
+    const section = anchor && /^[a-zA-Z0-9_-]+$/.test(anchor) ? '#' + anchor : '';
+    if (pages.has(route)) location.replace(route + '.html' + location.search + section);
+    else if (route === 'home' && section) location.replace(section);
+  }
+  window.addEventListener('hashchange', resolveLegacyLink);
+  resolveLegacyLink();
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
